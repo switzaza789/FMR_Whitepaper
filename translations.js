@@ -17,7 +17,7 @@ const LANG_DATA = {
         // Flashmoon REVO (Top Featured)
         revoBadge: '★ FLASHMOON REVO • 100% Smart Contract',
         revoTitle: 'FlashMoon REVO',
-        revoSubtitle: 'แพ็กเกจเริ่มต้น 100 USDT กระจายรายได้ครบ 100% โดยอัตโนมัติ พร้อมระบบซื้อเหรียญ FMR คืนจากตลาดเพื่อจัดกิจกรรมแจกเหรียญให้สมาชิก',
+        revoSubtitle: 'แพ็กเกจเริ่มต้น 100 USDT กระจายรายได้ครบ 100% โดยอัตโนมัติ\nพร้อมระบบซื้อเหรียญ FMR คืนจากตลาดเพื่อจัดกิจกรรมแจกเหรียญให้สมาชิก',
         revoEntryLabel: 'มูลค่าแพ็กเกจ',
         revoItem1Title: 'ค่าแนะนำตรง',
         revoItem1Desc: 'รับค่าแนะนำ 20% ทันทีจากการแนะนำตรง',
@@ -43,7 +43,7 @@ const LANG_DATA = {
         stat3Desc: 'นโยบาย "Zero-Cut Policy" ผู้พัฒนาไม่หักเปอร์เซ็นต์',
         visitWebsiteBtn: 'เยี่ยมชมเว็บไซต์หลัก ↗️',
         visionTitle: 'วิสัยทัศน์และคุณค่าหลัก',
-        visionDesc: 'วิสัยทัศน์ของ FlashMoon คือการเป็นโครงสร้างพื้นฐานหลักสำหรับ **การสร้างรายได้ออนไลน์ยุคใหม่** โดยการแปลงผู้ใช้งานทั่วไปให้กลายเป็นผู้สร้างมูลค่าที่แท้จริงบนโลกดิจิทัล จุดมุ่งหมายคือการจัดหาเครื่องมือที่ทุกคนสามารถใช้เพื่อสร้างกระแสรายได้แบบกระจายศูนย์อย่างแท้จริง',
+        visionDesc: 'วิสัยทัศน์ของ FlashMoon คือการเป็นโครงสร้างพื้นฐานหลักสำหรับ **การสร้างรายได้ออนไลน์ยุคใหม่**\nโดยการแปลงผู้ใช้งานทั่วไปให้กลายเป็นผู้สร้างมูลค่าที่แท้จริงบนโลกดิจิทัล\nจุดมุ่งหมายคือการจัดหาเครื่องมือที่ทุกคนสามารถใช้เพื่อสร้างกระแสรายได้แบบกระจายศูนย์อย่างแท้จริง',
         decentralizedTitle: 'Decentralised',
         decentralizedDesc: 'ระบบกระจายศูนย์ 100% ทำงานด้วย Smart Contract โดยไม่มีผู้ควบคุมจากส่วนกลาง',
         safeBSCTitle: 'Safe on BSC',
@@ -55,7 +55,7 @@ const LANG_DATA = {
 
         // Income Engine
         incomeTitle: 'Flash Moon Classic',
-        incomeSubtitle: 'ผลิตภัณฑ์หลักของ FlashMoon คือระบบ NFT Packages ที่ให้ผู้ใช้สร้างรายได้ผ่านกลไก Matrix ที่กระจายคอมมิชชัน 100%',
+        incomeSubtitle: 'ผลิตภัณฑ์หลักของ FlashMoon คือระบบ NFT Packages\nที่ให้ผู้ใช้สร้างรายได้ผ่านกลไก Matrix ที่กระจายคอมมิชชัน 100%',
         simulateIncomeTitle: 'เครื่องมือสร้างรายได้: จำลอง NFT Packages',
         simulateIncomeDesc: 'เลือก Package เพื่อทำความเข้าใจโครงสร้าง Matrix และผลตอบแทนสูงสุดต่อรอบ (400%)',
         costLabel: 'ราคาซื้อ (USDT)',
@@ -94,7 +94,7 @@ const LANG_DATA = {
         // Gacha Game (FMR + VRA)
         gachaBadge: '🎮 เกมจัดสรรเหรียญโดยเฉพาะ • FMR + VRA',
         gachaTitle: 'แผนจัดสรรเหรียญเกมกาชา (Gacha Game)',
-        gachaSubtitle: 'เกมที่ออกแบบมาเพื่อเพิ่มการใช้งานและจัดสรรเหรียญ FMR + VRA อย่างเป็นระบบ โดยจัดสรรค่าเล่นแต่ละครั้งครบ 100% อย่างโปร่งใส',
+        gachaSubtitle: 'เกมที่ออกแบบมาเพื่อเพิ่มการใช้งานและจัดสรรเหรียญ FMR + VRA อย่างเป็นระบบ\nโดยจัดสรรค่าเล่นแต่ละครั้งครบ 100% อย่างโปร่งใส',
         gachaCostLabel: 'ค่าเล่นต่อ 1 ครั้ง:',
         gachaChartTitle: 'สัดส่วนการจัดสรรต่อการเล่น 1 ครั้ง (5,000 FMR)',
         gachaItem1Title: 'ค่าแนะนำ (Referral) — 20% (Only Member)',
@@ -126,14 +126,14 @@ const LANG_DATA = {
         distributionLabel3: 'ทีมงาน / พัฒนา',
         distributionLabel4: 'ระบบนิเวศ',
         marketStatusTitle: 'สถานะตลาดปัจจุบัน (FMR / vUSDT)',
-        marketStatusDesc: 'FMR / vUSDT สามารถซื้อขายและตรวจสอบสภาพคล่องได้จริงบน Vora DEX (Vora Chain)',
+        marketStatusDesc: 'FMR / vUSDT สามารถซื้อขายและตรวจสอบสภาพคล่องได้จริง\nบน Vora DEX (Vora Chain)',
         priceLabel: 'ราคาล่าสุด (FMR / vUSDT)',
         liquidityLabel: 'เครือข่าย / ตลาด',
         volumeLabel: 'คู่ซื้อขายและการเปลี่ยนแปลงราคา',
         marketSource: 'ข้อมูลอ้างอิงจาก Vora DEX (voradex.io) บนเครือข่าย Vora Chain',
         checkPriceBtn: 'ตรวจสอบราคาและสภาพคล่องจริง (Vora DEX) ↗️',
         hyperDeflationTitle: 'กลไก Hyper-Deflationary (การลดอุปทาน)',
-        hyperDeflationDesc: 'FMR ใช้กลไกการเผาเพื่อลดอุปทานและเพิ่มมูลค่าในระยะยาว ทำให้เหรียญขาดแคลนขึ้นเรื่อย ๆ ตามการใช้งานระบบนิเวศ',
+        hyperDeflationDesc: 'FMR ใช้กลไกการเผาเพื่อลดอุปทานและเพิ่มมูลค่าในระยะยาว\nทำให้เหรียญขาดแคลนขึ้นเรื่อย ๆ ตามการใช้งานระบบนิเวศ',
         burn1Title: '🔥 5-15% Utility-Driven Burn:',
         burn1Desc: ' ธุรกรรมในระบบนิเวศมีการเผาโทเคนทันทีในอัตรา 5-15%',
         burn2Title: '💥 10% Annual Mega-Burn:',
@@ -146,7 +146,7 @@ const LANG_DATA = {
 
         // Roadmap & Footer
         roadmapTitle: 'แผนงาน (Roadmap)',
-        roadmapDesc: 'FlashMoon มุ่งเน้นการพัฒนาที่รวดเร็ว โดยระบบหลักส่วนใหญ่ได้เปิดใช้งานแล้ว และกำลังมุ่งหน้าสู่การขยายตลาดและอำนาจการกำกับดูแล',
+        roadmapDesc: 'FlashMoon มุ่งเน้นการพัฒนาที่รวดเร็ว โดยระบบหลักส่วนใหญ่ได้เปิดใช้งานแล้ว\nและกำลังมุ่งหน้าสู่การขยายตลาดและอำนาจการกำกับดูแล',
         launchedStatus: 'เปิดตัวแล้ว (Launched)',
         launchedTitle: 'ระบบยูทิลิตี้หลัก',
         launchedFeature0: '**FlashMoon REVO:** แผน 100 USDT & Auto-Buy FMR',

@@ -1,0 +1,639 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://flagcdn.com data:; connect-src https://voradex.io; object-src 'none'; base-uri 'self';">
+    <title data-key="appTitle">FlashMoon REVO (FMR) - Interactive Whitepaper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased selection:bg-[#87e8cf]/30 selection:text-white">
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div class="space-bg" aria-hidden="true">
+        <div class="parallax-layer stars-far" data-parallax="0.12"></div>
+        <div class="parallax-layer stars-near" data-parallax="0.28"></div>
+        <div class="nebula-orb nebula-1" data-parallax="0.18"></div>
+        <div class="nebula-orb nebula-2" data-parallax="0.24"></div>
+        <div class="nebula-orb nebula-3" data-parallax="0.15"></div>
+    </div>
+
+    <!-- Floating Pill Navigation (matching flashmoon.io) -->
+    <header class="sticky top-0 z-50 pt-3 px-3 sm:px-6">
+        <nav class="max-w-6xl mx-auto bg-[#0c1324]/85 backdrop-blur-xl border border-white/10 rounded-full px-4 sm:px-6 shadow-2xl">
+            <div class="flex justify-between items-center h-14 sm:h-16">
+                <a href="#revo" class="flex-shrink-0 flex items-center space-x-2.5">
+                    <img src="FM logo.png" alt="FlashMoon REVO Logo" class="w-8 h-8 rounded-full border border-[#87e8cf]/40">
+                    <span class="text-base sm:text-lg font-extrabold tracking-wider uppercase text-white" data-key="appTitleShort">FlashMoon REVO (FMR)</span>
+                </a>
+
+                <div class="items-center space-x-2 sm:space-x-3 flex">
+                    <div class="hidden lg:flex items-center space-x-1">
+                        <a href="#revo" class="nav-link nav-active px-3.5 py-1.5 rounded-full text-sm font-semibold text-[#b0c0d6] hover:text-white hover:bg-white/5 transition" data-key="navRevo">White paper</a>
+                        <a href="#vision" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium text-[#b0c0d6] hover:text-white hover:bg-white/5 transition" data-key="navVision">วิสัยทัศน์</a>
+                        <a href="#income" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium text-[#b0c0d6] hover:text-white hover:bg-white/5 transition" data-key="navIncome">Flash Moon Classic</a>
+                        <a href="#gacha" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium text-[#b0c0d6] hover:text-white hover:bg-white/5 transition" data-key="navGacha">เกมกาชา</a>
+                        <a href="#token" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium text-[#b0c0d6] hover:text-white hover:bg-white/5 transition" data-key="navToken">โทเคน (FMR)</a>
+                        <a href="#roadmap" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium text-[#b0c0d6] hover:text-white hover:bg-white/5 transition" data-key="navRoadmap">แผนงาน</a>
+                    </div>
+
+                    <!-- Language Dropdown -->
+                    <div class="relative">
+                        <button id="lang-dropdown-btn" class="flex items-center space-x-2 bg-white/5 hover:bg-white/10 border border-white/15 px-3 py-1.5 rounded-full text-white focus:outline-none focus:ring-2 focus:ring-[#87e8cf]/50 transition">
+                            <img id="current-flag" class="flag-icon" src="" alt="Language Flag">
+                            <span id="current-lang-text" class="text-xs sm:text-sm font-medium"></span>
+                            <svg class="w-3.5 h-3.5 text-[#b0c0d6]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div id="lang-dropdown-menu" class="dropdown-menu absolute hidden bg-[#0f172a] border border-white/15 rounded-xl shadow-2xl py-1.5 mt-2">
+                            <button class="lang-option w-full text-left px-3.5 py-2 text-sm text-[#b0c0d6] hover:text-white hover:bg-white/10 flex items-center space-x-2" data-lang="th">
+                                <img src="" alt="Thai Flag" class="flag-icon">
+                                <span data-key="langTHShortCode">TH - ไทย</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-3.5 py-2 text-sm text-[#b0c0d6] hover:text-white hover:bg-white/10 flex items-center space-x-2" data-lang="en">
+                                <img src="" alt="UK Flag" class="flag-icon">
+                                <span data-key="langENShortCode">EN - English</span>
+                            </button>
+                            <button class="lang-option w-full text-left px-3.5 py-2 text-sm text-[#b0c0d6] hover:text-white hover:bg-white/10 flex items-center space-x-2" data-lang="zh">
+                                <img src="" alt="China Flag" class="flag-icon">
+                                <span data-key="langZHShortCode">CN - 中文</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:hidden">
+                        <button id="mobile-menu-button" class="text-[#b0c0d6] hover:text-white p-1.5 focus:outline-none" aria-label="Toggle Menu">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden max-w-6xl mx-auto mt-2 bg-[#0d1526]/95 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+            <a href="#revo" class="nav-link-mobile block px-5 py-3 text-base font-semibold text-[#87e8cf] hover:bg-white/5" data-key="navRevo">White paper</a>
+            <a href="#vision" class="nav-link-mobile block px-5 py-3 text-base font-medium text-[#b0c0d6] hover:bg-white/5 hover:text-white" data-key="navVision">วิสัยทัศน์</a>
+            <a href="#income" class="nav-link-mobile block px-5 py-3 text-base font-medium text-[#b0c0d6] hover:bg-white/5 hover:text-white" data-key="navIncome">Flash Moon Classic</a>
+            <a href="#gacha" class="nav-link-mobile block px-5 py-3 text-base font-medium text-[#b0c0d6] hover:bg-white/5 hover:text-white" data-key="navGacha">เกมกาชา</a>
+            <a href="#token" class="nav-link-mobile block px-5 py-3 text-base font-medium text-[#b0c0d6] hover:bg-white/5 hover:text-white" data-key="navToken">โทเคน (FMR)</a>
+            <a href="#roadmap" class="nav-link-mobile block px-5 py-3 text-base font-medium text-[#b0c0d6] hover:bg-white/5 hover:text-white" data-key="navRoadmap">แผนงาน</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20">
+
+        <!-- Section 1 (TOP FEATURED): FlashMoon REVO Spotlight -->
+        <section id="revo" class="pt-2">
+            <div class="fm-hero-card rounded-2xl p-6 sm:p-10 lg:p-14">
+                <div class="text-center mb-10">
+                    <div class="flex justify-center mb-6">
+                        <div class="logo-orbit">
+                            <img src="FM logo.png" alt="FlashMoon REVO Logo" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#050912]">
+                        </div>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.02em] text-white mb-4 text-balance" data-key="revoTitle">FlashMoon REVO</h1>
+                    <p class="text-base sm:text-lg text-[#b0c0d6] max-w-3xl mx-auto mb-7 leading-relaxed" data-key="revoSubtitle">
+                        แพ็กเกจเริ่มต้น 100 USDT กระจายรายได้ครบ 100% โดยอัตโนมัติ พร้อมระบบซื้อเหรียญ FMR คืนจากตลาดเพื่อจัดกิจกรรมแจกเหรียญให้สมาชิก
+                    </p>
+                    <div class="inline-flex items-center bg-[#060b16] border border-[#e6c889]/40 rounded-full px-7 py-2.5">
+                        <span class="text-[#e6c889] text-xs uppercase tracking-widest font-semibold mr-3" data-key="revoEntryLabel">มูลค่าแพ็กเกจ</span>
+                        <span class="text-2xl sm:text-3xl font-bold text-white tabular-nums">100 USDT</span>
+                    </div>
+                </div>
+
+                <!-- REVO Breakdown Grid + Donut Chart -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="fm-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-3xl font-extrabold text-[#e6c889]">20%</span>
+                                <span class="text-xs bg-[#e6c889]/15 text-[#e6c889] border border-[#e6c889]/30 px-2.5 py-0.5 rounded-full font-semibold">20 USDT</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-1" data-key="revoItem1Title">ค่าแนะนำตรง</h3>
+                            <p class="text-sm text-[#b0c0d6]" data-key="revoItem1Desc">รับค่าแนะนำ 20% ทันทีจากการแนะนำตรง</p>
+                        </div>
+
+                        <div class="fm-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-3xl font-extrabold text-[#79d4ff]">10%</span>
+                                <span class="text-xs bg-[#79d4ff]/15 text-[#79d4ff] border border-[#79d4ff]/30 px-2.5 py-0.5 rounded-full font-semibold">10 USDT</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-1" data-key="revoItem2Title">Unilevel 10 ชั้น</h3>
+                            <p class="text-sm text-[#b0c0d6]" data-key="revoItem2Desc">กระจายรายได้ Unilevel 10% ลึกถึง 10 ชั้น</p>
+                        </div>
+
+                        <div class="fm-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-3xl font-extrabold text-[#87e8cf]">60%</span>
+                                <span class="text-xs bg-[#87e8cf]/15 text-[#87e8cf] border border-[#87e8cf]/30 px-2.5 py-0.5 rounded-full font-semibold">60 USDT</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-1" data-key="revoItem3Title">โครงสร้าง 3 ชั้น</h3>
+                            <p class="text-sm text-[#b0c0d6]" data-key="revoItem3Desc">จัดสรร 60% เข้าสู่โครงสร้าง 3 ชั้น</p>
+                        </div>
+
+                        <div class="fm-card rounded-2xl p-5 border-[#a855f7]/35">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-3xl font-extrabold text-[#f472b6]">10%</span>
+                                <span class="text-xs bg-[#f472b6]/15 text-[#f472b6] border border-[#f472b6]/30 px-2.5 py-0.5 rounded-full font-semibold">10 USDT</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white mb-1" data-key="revoItem4Title">ซื้อเหรียญ FMR อัตโนมัติ</h3>
+                            <p class="text-sm text-[#b0c0d6]" data-key="revoItem4Desc">นำไปซื้อเหรียญ FMR โดยอัตโนมัติเพื่อจัดกิจกรรมแจกเหรียญ</p>
+                        </div>
+                    </div>
+
+                    <div class="fm-card rounded-2xl p-6">
+                        <h3 class="text-base sm:text-lg font-semibold text-center text-white mb-3 text-balance" data-key="revoChartTitle">สัดส่วนการจัดสรร FlashMoon REVO (100 USDT)</h3>
+                        <div class="chart-container">
+                            <canvas id="revoChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Stats & CTA -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+                    <div class="bg-[#080f1f]/70 border border-white/10 p-4 rounded-2xl text-center">
+                        <div class="text-3xl font-extrabold text-[#87e8cf]">100%</div>
+                        <div class="text-base font-semibold text-white mt-0.5" data-key="stat1Title">ไร้ตัวกลาง</div>
+                        <p class="text-[#b0c0d6] text-xs mt-1" data-key="stat1Desc">ทำงานด้วย Smart Contract 100% ไม่มีผู้ครอบครอง</p>
+                    </div>
+                    <div class="bg-[#080f1f]/70 border border-white/10 p-4 rounded-2xl text-center">
+                        <div class="text-3xl font-extrabold text-[#79d4ff]">100%</div>
+                        <div class="text-base font-semibold text-white mt-0.5" data-key="stat2Title">คอมมิชชัน</div>
+                        <p class="text-[#b0c0d6] text-xs mt-1" data-key="stat2Desc">กระจายรายได้เต็มจำนวนให้สมาชิกในผังโดยตรง</p>
+                    </div>
+                    <div class="bg-[#080f1f]/70 border border-white/10 p-4 rounded-2xl text-center">
+                        <div class="text-3xl font-extrabold text-[#e6c889]">0%</div>
+                        <div class="text-base font-semibold text-white mt-0.5" data-key="stat3Title">ค่าธรรมเนียมผู้พัฒนา</div>
+                        <p class="text-[#b0c0d6] text-xs mt-1" data-key="stat3Desc">นโยบาย "Zero-Cut Policy" ผู้พัฒนาไม่หักเปอร์เซ็นต์</p>
+                    </div>
+                </div>
+
+                <div class="text-center mt-8">
+                    <a href="https://flashmoon.io/" target="_blank" rel="noopener noreferrer" class="fm-btn-mint inline-flex items-center justify-center px-8 py-3 text-base font-bold rounded-full transition duration-300" data-key="visitWebsiteBtn">
+                        เยี่ยมชมเว็บไซต์หลัก ↗️
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Vision -->
+        <section id="vision" class="reveal fm-panel rounded-2xl p-6 sm:p-10 lg:p-14">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white tracking-[-0.02em] mb-6 text-balance" data-key="visionTitle">วิสัยทัศน์และคุณค่าหลัก</h2>
+            <p class="text-base sm:text-lg text-center text-[#b0c0d6] mb-12 max-w-3xl mx-auto leading-relaxed" data-key="visionDesc">
+                วิสัยทัศน์ของ FlashMoon คือการเป็นโครงสร้างพื้นฐานหลักสำหรับ <b>การสร้างรายได้ออนไลน์ยุคใหม่</b> โดยการแปลงผู้ใช้งานทั่วไปให้กลายเป็นผู้สร้างมูลค่าที่แท้จริงบนโลกดิจิทัล จุดมุ่งหมายคือการจัดหาเครื่องมือที่ทุกคนสามารถใช้เพื่อสร้างกระแสรายได้แบบกระจายศูนย์อย่างแท้จริง
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="fm-card p-6 rounded-2xl text-center">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-[#e6c889]/10 border border-[#e6c889]/30 flex items-center justify-center text-[#e6c889]" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L3 7.5v1.5h18V7.5L12 3zM5 10v7m4.67-7v7m4.66-7v7M19 10v7M3 20h18"/></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mt-4 mb-2" data-key="decentralizedTitle">Decentralised</h3>
+                    <p class="text-sm text-[#b0c0d6] leading-relaxed" data-key="decentralizedDesc">ระบบกระจายศูนย์ 100% ทำงานด้วย Smart Contract โดยไม่มีผู้ควบคุมจากส่วนกลาง</p>
+                </div>
+                <div class="fm-card p-6 rounded-2xl text-center">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-[#e6c889]/10 border border-[#e6c889]/30 flex items-center justify-center text-[#e6c889]" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3zm-2.5 9.2l1.8 1.8 3.7-3.8"/></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mt-4 mb-2" data-key="safeBSCTitle">Safe on BSC</h3>
+                    <p class="text-sm text-[#b0c0d6] leading-relaxed" data-key="safeBSCDesc">ทำงานบน Binance Smart Chain (BSC) ที่ปลอดภัยและมีค่าธรรมเนียมต่ำ</p>
+                </div>
+                <div class="fm-card p-6 rounded-2xl text-center">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-[#e6c889]/10 border border-[#e6c889]/30 flex items-center justify-center text-[#e6c889]" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m6-12H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mt-4 mb-2" data-key="zeroCutTitle">Zero-Cut Policy</h3>
+                    <p class="text-sm text-[#b0c0d6] leading-relaxed" data-key="zeroCutDesc">ผู้พัฒนาไม่หักเปอร์เซ็นต์ใด ๆ จากรายได้ของผู้ใช้</p>
+                </div>
+                <div class="fm-card p-6 rounded-2xl text-center">
+                    <div class="w-11 h-11 mx-auto rounded-full bg-[#e6c889]/10 border border-[#e6c889]/30 flex items-center justify-center text-[#e6c889]" aria-hidden="true">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white mt-4 mb-2" data-key="noExpiryTitle">No Expiry</h3>
+                    <p class="text-sm text-[#b0c0d6] leading-relaxed" data-key="noExpiryDesc">สิทธิ์การเข้าร่วมและรายได้ไม่มีวันหมดอายุ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Income Engine -->
+        <section id="income" class="reveal space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4" data-key="incomeTitle">Flash Moon Classic</h2>
+                <p class="text-base sm:text-lg text-[#b0c0d6] max-w-3xl mx-auto leading-relaxed sm:leading-relaxed" data-key="incomeSubtitle">
+                    ผลิตภัณฑ์หลักของ FlashMoon คือระบบ NFT Packages ที่ให้ผู้ใช้สร้างรายได้ผ่านกลไก Matrix ที่กระจายคอมมิชชัน 100%
+                </p>
+            </div>
+
+            <div class="fm-panel rounded-3xl p-6 md:p-10">
+                <h3 class="text-2xl font-semibold text-white mb-3 text-balance" data-key="simulateIncomeTitle">เครื่องมือสร้างรายได้: จำลอง NFT Packages</h3>
+                <p class="text-[#b0c0d6] mb-6" data-key="simulateIncomeDesc">เลือก Package เพื่อทำความเข้าใจโครงสร้าง Matrix และผลตอบแทนสูงสุดต่อรอบ (400%)</p>
+
+                <div class="flex flex-wrap gap-3 mb-6" id="nft-selector">
+                    <button data-level="Flash 1" class="nft-button bg-[#87e8cf] text-[#06131f] py-2 px-5 rounded-full font-semibold shadow-md transition">Flash 1</button>
+                    <button data-level="Flash 5" class="nft-button bg-white/10 text-[#b0c0d6] hover:bg-white/15 py-2 px-5 rounded-full font-semibold transition">Flash 5</button>
+                    <button data-level="Flash 13" class="nft-button bg-white/10 text-[#b0c0d6] hover:bg-white/15 py-2 px-5 rounded-full font-semibold transition">Flash 13</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-[#0a1326] border border-[#79d4ff]/30 p-6 rounded-2xl">
+                        <div class="text-xs font-semibold text-[#79d4ff] uppercase tracking-wider" data-key="costLabel">ราคาซื้อ (USDT)</div>
+                        <div id="nft-cost" class="text-3xl font-extrabold text-white mt-2">10 USDT</div>
+                    </div>
+                    <div class="bg-[#0a1326] border border-[#e6c889]/35 p-6 rounded-2xl">
+                        <div class="text-xs font-semibold text-[#e6c889] uppercase tracking-wider" data-key="returnLabel">รายได้สูงสุดต่อรอบ (400%)</div>
+                        <div id="nft-return" class="text-3xl font-extrabold text-[#e6c889] mt-2">40 USDT</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fm-panel rounded-3xl p-6 md:p-10">
+                <h3 class="text-2xl font-semibold text-white mb-3 text-center" data-key="liveUtilityTitle">เครื่องมือสร้างรายได้ที่ใช้งานจริง (Live Utility)</h3>
+                <p class="text-[#b0c0d6] mb-8 text-center leading-relaxed" data-key="liveUtilityDesc">ระบบที่เปิดใช้งานแล้วช่วยเพิ่มช่องทางสร้างรายได้และเพิ่มการใช้งานโทเคน FMR</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="fm-card p-6 rounded-2xl">
+                        <h4 class="text-xl font-bold text-[#87e8cf] mb-5" data-key="coreIncomeTitle">💰 กลไกรายได้หลัก</h4>
+                        <ul class="list-none space-y-4 text-[#b0c0d6]">
+                            <li class="bg-[#080f1f]/65 border border-white/10 rounded-xl p-4">
+                                <div class="font-semibold text-white text-base" data-key="incomeMechanism0Title">NFT Matrix REVOLUTION :</div>
+                                <div class="text-sm text-[#b0c0d6] mt-1 leading-relaxed" data-key="incomeMechanism0Desc">100 USDT &amp; REBORN (ระบบผังและการเกิดใหม่อัตโนมัติ)</div>
+                            </li>
+                            <li class="bg-[#080f1f]/65 border border-white/10 rounded-xl p-4">
+                                <div class="font-semibold text-white text-base" data-key="incomeMechanism1Title">NFT Matrix CLASSIC :</div>
+                                <div class="text-sm text-[#b0c0d6] mt-1 leading-relaxed" data-key="incomeMechanism1Desc">Packages &amp; Re-booking (ระบบผังและจองซ้ำอัตโนมัติ)</div>
+                            </li>
+                            <li class="bg-[#080f1f]/65 border border-white/10 rounded-xl p-4">
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="font-semibold text-white text-base" data-key="incomeMechanism2Title">DeFi Engine:</span>
+                                    <a href="https://flashmoon.io/flashmoon-defi" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap text-xs font-medium text-[#79d4ff] bg-[#79d4ff]/10 border border-[#79d4ff]/30 hover:bg-[#79d4ff]/20 px-2.5 py-1 rounded-full transition" data-key="liveTag">(ใช้งานจริง ↗️)</a>
+                                </div>
+                                <div class="text-sm text-[#b0c0d6] mt-1 leading-relaxed" data-key="incomeMechanism2Desc">Auto Plus / Super Plus (ระบบอัปเกรดและสร้างรายได้อัตโนมัติ)</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="fm-card p-6 rounded-2xl">
+                        <h4 class="text-xl font-bold text-[#e6c889] mb-5" data-key="tokenUtilityTitle">🔗 ยูทิลิตี้โทเคนและผลิตภัณฑ์</h4>
+                        <ul class="list-none space-y-4 text-[#b0c0d6]">
+                            <li class="bg-[#080f1f]/65 border border-white/10 rounded-xl p-4">
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="font-semibold text-white text-base" data-key="utility1Title">Staking Mode:</span>
+                                    <a href="https://flashmoon.io/flashmoon-staking" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap text-xs font-medium text-[#79d4ff] bg-[#79d4ff]/10 border border-[#79d4ff]/30 hover:bg-[#79d4ff]/20 px-2.5 py-1 rounded-full transition" data-key="liveTag">(ใช้งานจริง ↗️)</a>
+                                </div>
+                                <div class="text-sm text-[#b0c0d6] mt-1 leading-relaxed" data-key="utility1Desc">FMR Coins &amp; Staking (ระบบฝากปันผล)</div>
+                            </li>
+                            <li class="bg-[#080f1f]/65 border border-white/10 rounded-xl p-4">
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="font-semibold text-white text-base" data-key="utility2Title">Moon Stone Gacha:</span>
+                                    <a href="https://flashmoon.io/flashmoon-gacha" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap text-xs font-medium text-[#79d4ff] bg-[#79d4ff]/10 border border-[#79d4ff]/30 hover:bg-[#79d4ff]/20 px-2.5 py-1 rounded-full transition" data-key="liveTag">(ใช้งานจริง ↗️)</a>
+                                </div>
+                                <div class="text-sm text-[#b0c0d6] mt-1 leading-relaxed" data-key="utility2Desc">ระบบสุ่ม NFT เพื่อจัดสรรเหรียญ (FMR + VRA)</div>
+                            </li>
+                            <li class="bg-[#080f1f]/65 border border-white/10 rounded-xl p-4">
+                                <div class="flex items-center justify-between gap-3">
+                                    <span class="font-semibold text-white text-base" data-key="utility3Title">Crypto Card:</span>
+                                    <a href="https://flashmoon.io/Flashmoonshop" target="_blank" rel="noopener noreferrer" class="shrink-0 whitespace-nowrap text-xs font-medium text-[#79d4ff] bg-[#79d4ff]/10 border border-[#79d4ff]/30 hover:bg-[#79d4ff]/20 px-2.5 py-1 rounded-full transition" data-key="liveTag">(ใช้งานจริง ↗️)</a>
+                                </div>
+                                <div class="text-sm text-[#b0c0d6] mt-1 leading-relaxed" data-key="utility3Desc">บัตรที่ช่วยให้ซื้อคริปโตได้ง่าย</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fm-panel rounded-3xl p-6 md:p-10">
+                <h3 class="text-2xl font-semibold text-white mb-3 text-balance" data-key="commissionTitle">กลไกการกระจายรายได้ (100% Commission)</h3>
+                <p class="text-[#b0c0d6] mb-6 leading-relaxed" data-key="commissionDesc">รายได้ 100% จะโอนเข้ากระเป๋าผู้ใช้ทันที (Real-time) ตามสัดส่วนดังนี้</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Left: REVOLUTION -->
+                    <div class="fm-card p-6 rounded-2xl border-[#87e8cf]/35">
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+                            <h4 class="text-xl font-extrabold tracking-wide text-[#87e8cf]" data-key="commRevoHeader">REVOLUTION</h4>
+                            <span class="text-xs font-semibold bg-[#87e8cf]/15 text-[#87e8cf] border border-[#87e8cf]/30 px-3 py-1 rounded-full">100%</span>
+                        </div>
+                        <ol class="space-y-3">
+                            <li class="bg-[#080f1f]/80 border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                                <span class="text-sm sm:text-base font-medium text-white" data-key="commRevo1">ค่าแนะนำตรง</span>
+                                <span class="text-lg font-extrabold text-[#e6c889] shrink-0">20%</span>
+                            </li>
+                            <li class="bg-[#080f1f]/80 border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                                <span class="text-sm sm:text-base font-medium text-white" data-key="commRevo2">โครงสร้าง 3 ชั้น</span>
+                                <span class="text-lg font-extrabold text-[#87e8cf] shrink-0">60%</span>
+                            </li>
+                            <li class="bg-[#080f1f]/80 border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                                <span class="text-sm sm:text-base font-medium text-white" data-key="commRevo3">Unilevel 10 ชั้น</span>
+                                <span class="text-lg font-extrabold text-[#79d4ff] shrink-0">10%</span>
+                            </li>
+                            <li class="bg-[#080f1f]/80 border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                                <span class="text-sm sm:text-base font-medium text-white" data-key="commRevo4">ซื้อเหรียญ FMR อัตโนมัติ</span>
+                                <span class="text-lg font-extrabold text-[#f472b6] shrink-0">10%</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Right: CLASSIC -->
+                    <div class="fm-card p-6 rounded-2xl border-[#79d4ff]/35 flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+                            <h4 class="text-xl font-extrabold tracking-wide text-[#79d4ff]" data-key="commClassicHeader">CLASSIC</h4>
+                            <span class="text-xs font-semibold bg-[#79d4ff]/15 text-[#79d4ff] border border-[#79d4ff]/30 px-3 py-1 rounded-full">100%</span>
+                        </div>
+                        <div class="space-y-4 flex-1 flex flex-col justify-center">
+                            <div class="bg-[#080f1f]/80 border border-white/10 rounded-xl p-4">
+                                <h5 class="text-lg font-bold text-[#87e8cf]" data-key="directCommTitle">20% Direct Commission</h5>
+                                <p class="text-[#b0c0d6] mt-1.5 text-sm" data-key="directCommDesc">ค่าคอมมิชชันจากการแนะนำตรงแบบไม่จำกัด</p>
+                            </div>
+                            <div class="bg-[#080f1f]/80 border border-white/10 rounded-xl p-4">
+                                <h5 class="text-lg font-bold text-[#79d4ff]" data-key="orgCommTitle">80% Organization Commission</h5>
+                                <p class="text-[#b0c0d6] mt-1.5 text-sm" data-key="orgCommDesc">ค่าคอมมิชชันจากโครงสร้างองค์กร (Matrix) พร้อมระบบช่วยเหลือ (Spillover)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-sm text-[#a5acc4] mt-6 leading-relaxed" data-key="rebookingDesc">
+                    นอกจากนี้ ระบบ <b>Re-booking Matrix</b> จะใช้กำไรจาก 2 รหัสสุดท้าย (50%) เพื่อ "จองซ้ำ" ตำแหน่งของคุณในผังโดยอัตโนมัติ ทำให้คุณสามารถสร้างรายได้ต่อเนื่องในทุกรอบ
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 4 (NEW): Gacha Game Token Allocation (FMR + VRA) -->
+        <section id="gacha" class="reveal fm-panel rounded-3xl p-6 sm:p-10 lg:p-12 border-[#a855f7]/35 shadow-[0_0_40px_rgba(168,85,247,0.1)]">
+            <div class="text-center mb-10">
+                <span class="inline-block bg-[#a855f7]/15 border border-[#a855f7]/40 text-[#d8b4fe] text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4" data-key="gachaBadge">
+                    🎮 เกมจัดสรรเหรียญโดยเฉพาะ • FMR + VRA
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 text-balance" data-key="gachaTitle">แผนจัดสรรเหรียญเกมกาชา (Gacha Game)</h2>
+                <p class="text-base sm:text-lg text-[#b0c0d6] max-w-3xl mx-auto mb-6 leading-relaxed sm:leading-relaxed" data-key="gachaSubtitle">
+                    เกมที่ออกแบบมาเพื่อเพิ่มการใช้งานและจัดสรรเหรียญ FMR + VRA อย่างเป็นระบบ โดยจัดสรรค่าเล่นแต่ละครั้งครบ 100% อย่างโปร่งใส
+                </p>
+                <div class="inline-flex flex-wrap justify-center items-center gap-3 bg-[#080f1f] border border-[#87e8cf]/40 px-6 py-3 rounded-full shadow-lg">
+                    <span class="text-sm text-[#b0c0d6] font-medium" data-key="gachaCostLabel">ค่าเล่นต่อ 1 ครั้ง:</span>
+                    <span class="text-xl sm:text-2xl font-extrabold text-[#87e8cf]">5,000 FMR + Gas VRA</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="fm-card rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold text-white mb-4 text-center text-balance" data-key="gachaChartTitle">สัดส่วนการจัดสรรต่อการเล่น 1 ครั้ง (5,000 FMR)</h3>
+                    <div class="chart-container">
+                        <canvas id="gachaChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="space-y-3.5">
+                    <div class="fm-card p-4 rounded-xl flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <span class="mt-2 w-2 h-2 rounded-full bg-[#a855f7] shrink-0"></span>
+                            <div>
+                                <h4 class="font-bold text-white" data-key="gachaItem1Title">ค่าแนะนำ (Referral) — 20% (Only Member)</h4>
+                                <p class="text-sm text-[#b0c0d6] mt-1 leading-relaxed" data-key="gachaItem1Desc">รับ 1,000 FMR ต่อการเล่น 1 ครั้งของผู้เล่นที่คุณแนะนำ</p>
+                            </div>
+                        </div>
+                        <span class="shrink-0 whitespace-nowrap bg-[#a855f7]/15 text-[#d8b4fe] border border-[#a855f7]/30 font-semibold tabular-nums text-xs sm:text-sm px-3 py-1 rounded-full">1,000 FMR</span>
+                    </div>
+
+                    <div class="fm-card p-4 rounded-xl flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <span class="mt-2 w-2 h-2 rounded-full bg-[#87e8cf] shrink-0"></span>
+                            <div>
+                                <h4 class="font-bold text-white" data-key="gachaItem2Title">กองรางวัลรายเดือน — 40%</h4>
+                                <p class="text-sm text-[#b0c0d6] mt-1 leading-relaxed" data-key="gachaItem2Desc">สุ่มผู้โชคดีเดือนละครั้ง โดยถ่วงน้ำหนักตามจำนวนครั้งที่เล่นของแต่ละที่อยู่กระเป๋า</p>
+                            </div>
+                        </div>
+                        <span class="shrink-0 whitespace-nowrap bg-[#87e8cf]/15 text-[#87e8cf] border border-[#87e8cf]/30 font-semibold tabular-nums text-xs sm:text-sm px-3 py-1 rounded-full">2,000 FMR</span>
+                    </div>
+
+                    <div class="fm-card p-4 rounded-xl flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <span class="mt-2 w-2 h-2 rounded-full bg-[#e6c889] shrink-0"></span>
+                            <div>
+                                <h4 class="font-bold text-white" data-key="gachaItem3Title">กองรางวัลสำหรับผู้ชนะ — 15%</h4>
+                                <p class="text-sm text-[#b0c0d6] mt-1 leading-relaxed" data-key="gachaItem3Desc">สะสมไว้ให้กับผู้ชนะเกมที่เก็บ NFT ได้ครบทุกแบบ</p>
+                            </div>
+                        </div>
+                        <span class="shrink-0 whitespace-nowrap bg-[#e6c889]/15 text-[#e6c889] border border-[#e6c889]/30 font-semibold tabular-nums text-xs sm:text-sm px-3 py-1 rounded-full">750 FMR</span>
+                    </div>
+
+                    <div class="fm-card p-4 rounded-xl flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <span class="mt-2 w-2 h-2 rounded-full bg-[#ff6b6b] shrink-0"></span>
+                            <div>
+                                <h4 class="font-bold text-white" data-key="gachaItem4Title">🔥 เผาเหรียญ (Burn) — 15%</h4>
+                                <p class="text-sm text-[#b0c0d6] mt-1 leading-relaxed" data-key="gachaItem4Desc">เผาทำลายเหรียญถาวรเพื่อลดอุปทานในระบบ</p>
+                            </div>
+                        </div>
+                        <span class="shrink-0 whitespace-nowrap bg-[#ff6b6b]/15 text-[#ff8a8a] border border-[#ff6b6b]/30 font-semibold tabular-nums text-xs sm:text-sm px-3 py-1 rounded-full">750 FMR</span>
+                    </div>
+
+                    <div class="fm-card p-4 rounded-xl flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <span class="mt-2 w-2 h-2 rounded-full bg-[#79d4ff] shrink-0"></span>
+                            <div>
+                                <h4 class="font-bold text-white" data-key="gachaItem5Title">กองทุนสำรอง (LP Reserve) — 10%</h4>
+                                <p class="text-sm text-[#b0c0d6] mt-1 leading-relaxed" data-key="gachaItem5Desc">เก็บสำรองเหรียญ FMR เผื่อไว้ใช้เติมสภาพคล่อง (LP)</p>
+                            </div>
+                        </div>
+                        <span class="shrink-0 whitespace-nowrap bg-[#79d4ff]/15 text-[#79d4ff] border border-[#79d4ff]/30 font-semibold tabular-nums text-xs sm:text-sm px-3 py-1 rounded-full">500 FMR</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Gacha Gameplay Preview -->
+            <div class="mt-10 fm-card rounded-2xl overflow-hidden border-[#87e8cf]/30">
+                <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[#080f1f] border-b border-white/10">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-[#ff6b6b]"></span>
+                        <span class="w-3 h-3 rounded-full bg-[#e6c889]"></span>
+                        <span class="w-3 h-3 rounded-full bg-[#87e8cf]"></span>
+                        <span class="ml-3 text-xs sm:text-sm font-mono text-[#b0c0d6]">https://flashmoon.io/flashmoon-gacha</span>
+                    </div>
+                    <a href="https://flashmoon.io/flashmoon-gacha" target="_blank" rel="noopener noreferrer" class="fm-btn-mint text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full" data-key="gachaPlayBtn">
+                        เปิดหน้าเล่นกาชาจริง ↗️
+                    </a>
+                </div>
+                <div class="p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-white text-balance" data-key="gachaPreviewTitle">ตัวอย่างหน้าเว็บการเล่นเกมกาชา (Flashmoon Gacha)</h3>
+                        <p class="text-xs sm:text-sm text-[#b0c0d6]" data-key="gachaPreviewDesc">เชื่อมต่อกระเป๋าบน Vora Chain เพื่อสุ่มและสะสม NFT ให้ครบชุด</p>
+                    </div>
+                    <a href="https://flashmoon.io/flashmoon-gacha" target="_blank" rel="noopener noreferrer" class="block group relative rounded-xl overflow-hidden border border-white/15 shadow-2xl">
+                        <img src="gacha-preview.png" alt="Flashmoon Gacha Gameplay Preview" class="w-full h-auto object-cover transition duration-500 group-hover:scale-[1.02]">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#060b16]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end justify-center pb-5">
+                            <span class="fm-btn-mint px-6 py-2.5 rounded-full font-bold text-sm" data-key="gachaPlayBtn">เปิดหน้าเล่นกาชาจริง ↗️</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Tokenomics (FMR - Max 777,777,777) -->
+        <section id="token" class="reveal fm-panel rounded-2xl p-6 sm:p-10 lg:p-14">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white tracking-[-0.02em] mb-4 text-balance" data-key="tokenomicsTitle">โทเคนโนมิกส์ (FMR Tokenomics)</h2>
+            <div class="text-center mb-10">
+                <span class="inline-block bg-[#e6c889]/10 border border-[#e6c889]/35 text-[#e6c889] font-semibold tabular-nums text-base sm:text-lg px-6 py-2 rounded-full" data-key="maxSupplyBadge">
+                    Max Supply: 777,777,777 FMR
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="fm-card rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold text-white mb-2 text-center text-balance" data-key="distributionTitle">การจัดสรรโทเคนเริ่มต้น (777,777,777 FMR)</h3>
+                    <p class="text-sm text-[#b0c0d6] mb-6 text-center" data-key="distributionDesc">จัดสรรอุปทานสูงสุด 777,777,777 เหรียญเพื่อให้ระบบนิเวศเติบโต</p>
+                    <div class="chart-container">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="fm-card rounded-2xl p-6">
+                    <h3 class="text-xl font-semibold text-white mb-2 text-center text-balance" data-key="marketStatusTitle">สถานะตลาดปัจจุบัน (FMR / vUSDT)</h3>
+                    <p class="text-sm text-[#b0c0d6] mb-5 text-center leading-relaxed" data-key="marketStatusDesc">
+                        FMR / vUSDT สามารถซื้อขายและตรวจสอบสภาพคล่องได้จริงบน Vora DEX (Vora Chain)
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div class="bg-[#080f1f] border border-white/10 p-4 rounded-xl">
+                            <div class="flex items-center justify-center gap-1.5 text-xs text-[#b0c0d6] font-medium">
+                                <span id="fmr-live-dot" class="inline-block w-2 h-2 rounded-full bg-[#87e8cf] animate-pulse"></span>
+                                <span data-key="priceLabel">ราคาล่าสุด (FMR / vUSDT)</span>
+                            </div>
+                            <div id="fmr-live-price" class="text-lg sm:text-xl font-bold tabular-nums text-[#87e8cf] mt-1">$0.00011235</div>
+                            <div id="fmr-live-updated" class="text-[11px] text-[#a5acc4] mt-0.5">LIVE</div>
+                        </div>
+                        <div class="bg-[#080f1f] border border-white/10 p-4 rounded-xl">
+                            <div class="text-xs text-[#b0c0d6] font-medium" data-key="liquidityLabel">เครือข่าย / ตลาด</div>
+                            <div class="text-lg sm:text-xl font-bold text-[#79d4ff] mt-1">Vora Chain</div>
+                            <div id="fmr-live-tvl" class="text-[11px] text-[#a5acc4] mt-0.5">Vora DEX</div>
+                        </div>
+                        <div class="bg-[#080f1f] border border-white/10 p-4 rounded-xl col-span-2">
+                            <div class="text-xs text-[#b0c0d6] font-medium" data-key="volumeLabel">คู่ซื้อขายและการเปลี่ยนแปลงราคา</div>
+                            <div class="text-lg sm:text-xl font-bold text-white mt-1">FMR / vUSDT • <span id="fmr-live-change" class="text-[#87e8cf]">+3.21%</span></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-[#a5acc4] mt-4 text-center" data-key="marketSource">
+                        ข้อมูลอ้างอิงจาก Vora DEX (voradex.io) บนเครือข่าย Vora Chain
+                    </p>
+                    <a href="https://voradex.io/price?chain=vora&amp;pair=0x7622ae4a302870fc34f368250e17aa109c308a69" target="_blank" rel="noopener noreferrer" class="fm-btn-mint block w-full mt-5 py-3 px-6 rounded-full font-bold transition text-center" data-key="checkPriceBtn">
+                        ตรวจสอบราคาและสภาพคล่องจริง (Vora DEX) ↗️
+                    </a>
+                </div>
+            </div>
+
+            <!-- Burn Mechanism -->
+            <div class="mt-12 pt-10 border-t border-white/10">
+                <h3 class="text-2xl sm:text-3xl font-bold text-white mb-8 text-center text-balance" data-key="hyperDeflationTitle">กลไก Hyper-Deflationary (การลดอุปทาน)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <p class="text-base text-[#b0c0d6] mb-6 leading-relaxed" data-key="hyperDeflationDesc">
+                            FMR ใช้กลไกการเผาเพื่อลดอุปทานและเพิ่มมูลค่าในระยะยาว ทำให้เหรียญขาดแคลนขึ้นเรื่อย ๆ ตามการใช้งานระบบนิเวศ
+                        </p>
+                        <div class="space-y-4 mb-6">
+                            <div class="bg-[#080f1f] p-4 rounded-xl border border-white/10">
+                                <div class="font-bold text-[#e6c889] mb-1" data-key="burn1Title">🔥 5-15% Utility-Driven Burn:</div>
+                                <div class="text-sm text-[#b0c0d6] leading-relaxed" data-key="burn1Desc">ธุรกรรมในระบบนิเวศมีการเผาโทเคนทันทีในอัตรา 5-15%</div>
+                            </div>
+                            <div class="bg-[#080f1f] p-4 rounded-xl border border-white/10">
+                                <div class="font-bold text-[#ff6b6b] mb-1" data-key="burn2Title">💥 10% Annual Mega-Burn:</div>
+                                <div class="text-sm text-[#b0c0d6] leading-relaxed" data-key="burn2Desc">เผาเหรียญ 10% ของอุปทานคงเหลือทั้งหมดทุกปี</div>
+                            </div>
+                        </div>
+                        <button id="simulateBurnBtn" class="fm-btn-mint w-full py-3 px-6 rounded-full font-bold transition" data-key="simulateBurnBtn">
+                            จำลองการเผาเหรียญประจำปี (10 ปี)
+                        </button>
+                    </div>
+                    <div class="fm-card rounded-2xl p-5">
+                        <div class="chart-container">
+                            <canvas id="burnChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Roadmap -->
+        <section id="roadmap" class="reveal py-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-6" data-key="roadmapTitle">แผนงาน (Roadmap)</h2>
+            <p class="text-base sm:text-lg text-center text-[#b0c0d6] mb-12 max-w-3xl mx-auto leading-relaxed sm:leading-relaxed" data-key="roadmapDesc">
+                FlashMoon มุ่งเน้นการพัฒนาที่รวดเร็ว โดยระบบหลักส่วนใหญ่ได้เปิดใช้งานแล้ว และกำลังมุ่งหน้าสู่การขยายตลาดและอำนาจการกำกับดูแล
+            </p>
+
+            <div class="relative max-w-4xl mx-auto">
+                <div class="absolute left-1/2 top-0 h-full w-0.5 bg-gradient-to-b from-[#87e8cf] via-[#79d4ff] to-[#a855f7] -translate-x-1/2 hidden md:block"></div>
+
+                <div class="space-y-8">
+                    <div class="relative">
+                        <div class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-[#87e8cf] rounded-full border-4 border-[#060b16] shadow-[0_0_16px_rgba(135,232,207,0.8)]"></div>
+                        <div class="md:flex md:items-center md:space-x-8">
+                            <div class="md:w-1/2 text-center md:text-right md:pr-8">
+                                <div class="text-lg font-bold text-[#87e8cf]" data-key="launchedStatus">เปิดตัวแล้ว (Launched)</div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-8 mt-3 md:mt-0">
+                                <div class="fm-card p-6 rounded-2xl border-[#87e8cf]/30">
+                                    <h4 class="text-xl font-semibold text-white mb-3" data-key="launchedTitle">ระบบยูทิลิตี้หลัก</h4>
+                                    <ul class="list-disc list-outside pl-5 text-[#b0c0d6] text-sm space-y-2 leading-relaxed">
+                                        <li data-key="launchedFeature0"><b>FlashMoon REVO:</b> แผน 100 USDT &amp; Auto-Buy FMR</li>
+                                        <li data-key="launchedFeature1"><b>NFT Matrix:</b> Packages &amp; Re-booking</li>
+                                        <li data-key="launchedFeature2"><b>Token Utility:</b> FMR Coins &amp; Staking</li>
+                                        <li data-key="launchedFeature3"><b>DeFi Engine:</b> Auto Plus / Super Plus</li>
+                                        <li data-key="launchedFeature4"><b>Product:</b> Crypto Card, Gacha (FMR + VRA)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-[#79d4ff] rounded-full border-4 border-[#060b16] shadow-[0_0_16px_rgba(121,212,255,0.8)]"></div>
+                        <div class="md:flex md:items-center md:flex-row-reverse md:space-x-reverse md:space-x-8">
+                            <div class="md:w-1/2 text-center md:text-left md:pl-8">
+                                <div class="text-lg font-bold text-[#79d4ff]" data-key="nextPhaseStatus">Next Phase (อนาคตอันใกล้)</div>
+                            </div>
+                            <div class="md:w-1/2 md:pr-8 mt-3 md:mt-0">
+                                <div class="fm-card p-6 rounded-2xl">
+                                    <h4 class="text-xl font-semibold text-white mb-3" data-key="nextPhaseTitle">ขยายตลาดและชุมชน</h4>
+                                    <ul class="list-disc list-outside pl-5 text-[#b0c0d6] text-sm space-y-2 leading-relaxed">
+                                        <li data-key="nextFeature1">เปิดตัว Market Place (E-Commerce Platform)</li>
+                                        <li data-key="nextFeature2">กิจกรรม Jackpot 500</li>
+                                        <li data-key="nextFeature3">การทำ Smart Contract Audit</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-[#a855f7] rounded-full border-4 border-[#060b16] shadow-[0_0_16px_rgba(168,85,247,0.8)]"></div>
+                        <div class="md:flex md:items-center md:space-x-8">
+                            <div class="md:w-1/2 text-center md:text-right md:pr-8">
+                                <div class="text-lg font-bold text-[#d8b4fe]" data-key="sovereigntyStatus">Sovereignty (เป้าหมายสูงสุด)</div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-8 mt-3 md:mt-0">
+                                <div class="fm-card p-6 rounded-2xl">
+                                    <h4 class="text-xl font-semibold text-white mb-3" data-key="sovereigntyTitle">อำนาจการกำกับดูแล</h4>
+                                    <ul class="list-disc list-outside pl-5 text-[#b0c0d6] text-sm space-y-2 leading-relaxed">
+                                        <li data-key="sovereigntyFeature1">การโอนอำนาจการกำกับดูแล (Governance) ให้แก่ชุมชน</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#050914]/90 py-10 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xl font-extrabold tracking-wider uppercase text-white mb-2" data-key="appTitleShort">FlashMoon REVO (FMR)</p>
+            <p class="mb-3 text-sm text-[#b0c0d6]" data-key="heroSubtitle">อนาคตของเครื่องมือสร้างรายได้แบบกระจายศูนย์</p>
+            <p class="text-xs text-[#a5acc4]" data-key="footerCopyright">© 2026 FlashMoon REVO. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
